@@ -1,0 +1,198 @@
+%PDF-1.4
+%
+1 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+3 0 obj
+<< /Length 2697 >>
+stream
+BT
+/F1 12 Tf
+1 0 0 1 72 760 Tm
+16 TL
+(VLLM REPOSITORY FUNCTIONAL OVERVIEW) Tj
+T*
+T*
+(This document summarizes the primary functionality and structure of the vLLM repository) Tj
+T*
+(for reference by newcomers and contributors.) Tj
+T*
+T*
+(- PROJECT PURPOSE AND CAPABILITIES) Tj
+T*
+(- Fast and easy-to-use large language model \(LLM\) inference and serving library with) Tj
+T*
+(state-of-the-art throughput and latency optimizations.) Tj
+T*
+(- Key acceleration features include PagedAttention KV cache management, continuous) Tj
+T*
+(batching, CUDA/HIP graphs, and optimized kernels \(FlashAttention/FlashInfer\) with) Tj
+T*
+(quantization options such as GPTQ, AWQ, INT4/INT8/FP8.) Tj
+T*
+(- Flexible serving with streaming outputs, prefix caching, multi-LoRA, speculative) Tj
+T*
+(decoding, chunked prefill, and multi-parallelism \(tensor, pipeline, data, expert\) for) Tj
+T*
+(distributed inference.) Tj
+T*
+(- Supports OpenAI-compatible APIs and Hugging Face integration across diverse hardware) Tj
+T*
+(backends \(NVIDIA/AMD/Intel/PowerPC/Arm/TPU plus Gaudi, Spyre, Ascend plugins\).) Tj
+T*
+T*
+(- PRIMARY ENTRYPOINTS) Tj
+T*
+(- **LLM class**: Offline inference interface for generating text directly from Python.) Tj
+T*
+(Implementation in `vllm/entrypoints/llm.py`; usage examples include initializing an `LLM`) Tj
+T*
+(with a model name, providing `SamplingParams`, and calling `.generate\(...\)` on a list of) Tj
+T*
+(prompts.) Tj
+T*
+(- **OpenAI-compatible API server**: Online serving interface launched via `vllm serve) Tj
+T*
+(<model>` or `python -m vllm.entrypoints.openai.api_server --model <model>` \(deprecated\).) Tj
+T*
+(CLI wiring lives in `vllm/entrypoints/cli/main.py`, while the server handler resides in) Tj
+T*
+(`vllm/entrypoints/openai/api_server.py`.) Tj
+T*
+T*
+(- ENGINE ARCHITECTURE) Tj
+T*
+(- **LLMEngine**: Core orchestrator that tokenizes inputs, schedules batched steps,) Tj
+T*
+(executes models \(single or distributed\), and decodes outputs. Defined in) Tj
+T*
+(`vllm/engine/llm_engine.py`.) Tj
+T*
+(- **AsyncLLMEngine**: Asynchronous wrapper around `LLMEngine` that drives continuous) Tj
+T*
+(processing and streaming for online serving; used by the API server. Located in) Tj
+T*
+(`vllm/engine/async_llm_engine.py` with a minimal demo server at) Tj
+T*
+(`vllm/entrypoints/api_server.py`.) Tj
+T*
+(- **Workers**: Per-accelerator processes identified by rank/local_rank that execute model) Tj
+T*
+(runners. Parallel configurations \(e.g., tensor or pipeline parallelism\) spawn multiple) Tj
+T*
+(workers.) Tj
+T*
+(- **Model Runners and Models**: Each worker owns a model runner responsible for) Tj
+T*
+(loading/preparing models, handling cudagraph capture, and invoking the underlying) Tj
+T*
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 1 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2406 >>
+stream
+BT
+/F1 12 Tf
+1 0 0 1 72 760 Tm
+16 TL
+(`torch.nn.Module`. Constructors follow a uniform signature accepting a shared `VllmConfig`) Tj
+T*
+(for extensibility.) Tj
+T*
+T*
+(- EXTENSIBILITY AND PLUGIN SURFACE) Tj
+T*
+(- Configuration-driven design centralizes options in `VllmConfig`, enabling new features) Tj
+T*
+(without changing constructor signatures across the hierarchy.) Tj
+T*
+(- Plugin systems extend functionality for model loading, I/O processing, LoRA resolution,) Tj
+T*
+(and hardware accelerators via documented extension points in `docs/design` and) Tj
+T*
+(`docs/plugins`.) Tj
+T*
+T*
+(- REPOSITORY LAYOUT HIGHLIGHTS) Tj
+T*
+(- **vllm/**: Source code for engines, model definitions, parallelism utilities, serving) Tj
+T*
+(entrypoints, and extensions.) Tj
+T*
+(- **docs/**: User guides, design notes \(e.g., architecture, PagedAttention,) Tj
+T*
+(multiprocessing, metrics\), deployment recipes, and examples.) Tj
+T*
+(- **examples/**: Scripts demonstrating offline inference, API server usage, distributed) Tj
+T*
+(configurations, and integrations.) Tj
+T*
+(- **benchmarks/**: Performance measurement utilities for throughput/latency comparisons.) Tj
+T*
+(- **tests/**: Automated test suites covering core behaviors and integrations.) Tj
+T*
+(- **tools/**: Helper scripts for development workflows and maintenance.) Tj
+T*
+T*
+(- TYPICAL USAGE FLOWS) Tj
+T*
+(1. Install vLLM \(from PyPI or source\) and choose a supported Hugging Face model.) Tj
+T*
+(2. Offline inference: create `LLM\(model=..., tokenizer=...\)`, provide `SamplingParams`,) Tj
+T*
+(and call `.generate` to obtain outputs.) Tj
+T*
+(3. Online serving: start the API server via `vllm serve <model>`, send OpenAI-compatible) Tj
+T*
+(requests, and stream responses powered by `AsyncLLMEngine`.) Tj
+T*
+(4. Scale out: configure tensor/pipeline/data/expert parallelism, enable quantization or) Tj
+T*
+(cached decoding features, and monitor metrics via exposed instrumentation.) Tj
+T*
+T*
+(- ADDITIONAL RESOURCES) Tj
+T*
+(- Full design documentation under `docs/design/` \(architecture overview, KV cache) Tj
+T*
+(strategies, multiprocessing model, metrics, plugin system, and more\).) Tj
+T*
+(- Getting started, configuration, and usage guides in `docs/getting_started`,) Tj
+T*
+(`docs/configuration`, and `docs/usage`.) Tj
+T*
+(- Community information, roadmap, and release history available through the README links) Tj
+T*
+(and documentation navigation.) Tj
+T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 1 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 1 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000078 00000 n 
+0000000148 00000 n 
+0000002896 00000 n 
+0000003022 00000 n 
+0000005479 00000 n 
+0000005605 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+5654
+%%EOF
